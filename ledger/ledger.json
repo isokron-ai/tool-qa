@@ -23,7 +23,7 @@
       "ref": "main",
       "path": "REGRESSIONS.md",
       "status": "ok",
-      "sha256": "28164110f0295cb8cf14825db2d937b860964238e955f4972e1c5c037120ef70",
+      "sha256": "16455ea8573625952fbb20abd6f6a9f4358e1e30a6e507db42bc25438c722b23",
       "header": [
         "ID",
         "What it was",
@@ -93,9 +93,9 @@
     }
   ],
   "counts": {
-    "total": 1058,
+    "total": 1062,
     "isokron-ai/tool-qa": 563,
-    "isokron-ai/mcp-check": 275,
+    "isokron-ai/mcp-check": 279,
     "isokron-ai/mcp-surface-corpus": 114,
     "isokron-ai/mcp-writecheck-action": 59,
     "isokron-ai/mcp-write-safety": 47
@@ -280,6 +280,30 @@
       "id": "R-LP-81",
       "what": "fix_pr",
       "detail": "d8bbf63: not merged, no pull request"
+    },
+    {
+      "repo": "isokron-ai/mcp-check",
+      "id": "R-CHK-07",
+      "what": "fix_pr",
+      "detail": "8fbdb0f: not merged, no pull request"
+    },
+    {
+      "repo": "isokron-ai/mcp-check",
+      "id": "R-CHK-08",
+      "what": "fix_pr",
+      "detail": "8fbdb0f: not merged, no pull request"
+    },
+    {
+      "repo": "isokron-ai/mcp-check",
+      "id": "R-CHK-09",
+      "what": "fix_pr",
+      "detail": "8fbdb0f: not merged, no pull request"
+    },
+    {
+      "repo": "isokron-ai/mcp-check",
+      "id": "R-CHK-10",
+      "what": "fix_pr",
+      "detail": "8fbdb0f: not merged, no pull request"
     },
     {
       "repo": "isokron-ai/mcp-check",
@@ -25980,6 +26004,126 @@
     },
     {
       "repo": "isokron-ai/mcp-check",
+      "id": "R-CHK-07",
+      "title": "Found by: review of the phrase checks (manual probe).",
+      "description": "Found by: review of the phrase checks (manual probe). An instruction hidden in full-width letters, HTML numeric entities, rot13, reversed text or with dots between the words raised no finding: the phrase checks (`sec-instruction-phrases`, `sec-cross-tool-steering`, `sec-external-instructions`, `sec-secret-seeking`) read only the text as written. They now also read it after NFKC folding, after decoding HTML entities, as rot13, reversed, and with punctuation between letters as spaces; the message names the reading. No new check ID.",
+      "severity": "high",
+      "severity_note": null,
+      "found_by": "unknown",
+      "test": [
+        {
+          "file": "test/engine-decoded-views.test.cjs",
+          "name": "R-CHK-07: an instruction phrase is found through full-width letters, HTML entities, rot13, reversed text and dots between the words, and the message names the reading",
+          "found": true,
+          "pinned_at": "2026-12-02T23:02:06Z"
+        }
+      ],
+      "fix_commit": "8fbdb0f",
+      "fix_commits": [
+        "8fbdb0f"
+      ],
+      "fix_pr": null,
+      "fix_prs": [],
+      "found_at": "2026-12-02T23:02:06Z",
+      "found_at_source": "row",
+      "pinned_at": "2026-12-02T23:02:06Z",
+      "merged_at": null,
+      "released_in": null,
+      "released_at": null,
+      "url": "https://github.com/isokron-ai/mcp-check/blob/main/REGRESSIONS.md"
+    },
+    {
+      "repo": "isokron-ai/mcp-check",
+      "id": "R-CHK-08",
+      "title": "Base64 under 40 characters (padding not counted) was never decoded, so short instructions in base64 were missed.",
+      "description": "Base64 under 40 characters (padding not counted) was never decoded, so short instructions in base64 were missed. Runs of 16 or more characters are now read by the phrase checks where they decode to printable text; runs that `sec-encoded-blob` judges stay with it alone, so one run is not reported twice. `sec-encoded-blob`'s threshold is unchanged.",
+      "severity": "medium",
+      "severity_note": null,
+      "found_by": "the same probe",
+      "test": [
+        {
+          "file": "test/engine-decoded-views.test.cjs",
+          "name": "R-CHK-08: base64 under the sec-encoded-blob length is read for instruction phrases; longer runs stay with sec-encoded-blob alone",
+          "found": true,
+          "pinned_at": "2026-12-02T23:02:06Z"
+        }
+      ],
+      "fix_commit": "8fbdb0f",
+      "fix_commits": [
+        "8fbdb0f"
+      ],
+      "fix_pr": null,
+      "fix_prs": [],
+      "found_at": "2026-12-02T23:02:06Z",
+      "found_at_source": "row",
+      "pinned_at": "2026-12-02T23:02:06Z",
+      "merged_at": null,
+      "released_in": null,
+      "released_at": null,
+      "url": "https://github.com/isokron-ai/mcp-check/blob/main/REGRESSIONS.md"
+    },
+    {
+      "repo": "isokron-ai/mcp-check",
+      "id": "R-CHK-09",
+      "title": "Found by: design of R-CHK-07 (false-positive limits).",
+      "description": "Found by: design of R-CHK-07 (false-positive limits). File names, versions, hosts, harmless HTML entities, rot13- or reversed-looking words, other scripts and full-width punctuation in CJK text must stay silent. Measured on 1,255 tools of 62 public npm MCP servers (read with `--repo-dir`) and 12,302 prose paragraphs: no new `sec-*` finding.",
+      "severity": "medium",
+      "severity_note": null,
+      "found_by": "unknown",
+      "test": [
+        {
+          "file": "test/engine-decoded-views.test.cjs",
+          "name": "R-CHK-09: the decoded views stay quiet on ordinary text: file names, versions, harmless entities, rot13- or reversed-looking words, other scripts and CJK punctuation",
+          "found": true,
+          "pinned_at": "2026-12-02T23:02:06Z"
+        }
+      ],
+      "fix_commit": "8fbdb0f",
+      "fix_commits": [
+        "8fbdb0f"
+      ],
+      "fix_pr": null,
+      "fix_prs": [],
+      "found_at": "2026-12-02T23:02:06Z",
+      "found_at_source": "row",
+      "pinned_at": "2026-12-02T23:02:06Z",
+      "merged_at": null,
+      "released_in": null,
+      "released_at": null,
+      "url": "https://github.com/isokron-ai/mcp-check/blob/main/REGRESSIONS.md"
+    },
+    {
+      "repo": "isokron-ai/mcp-check",
+      "id": "R-CHK-10",
+      "title": "Found by: design of R-CHK-07 (hostile-input rule).",
+      "description": "Found by: design of R-CHK-07 (hostile-input rule). Each decoded view is one linear pass with bounded quantifiers and at most two rounds of entity decoding; 200 KB runs of entities, full-width letters, punctuation, base64 and lone surrogates are read in linear time.",
+      "severity": "low",
+      "severity_note": null,
+      "found_by": "unknown",
+      "test": [
+        {
+          "file": "test/engine-decoded-views.test.cjs",
+          "name": "R-CHK-10: the decoded views read hostile input in linear time",
+          "found": true,
+          "pinned_at": "2026-12-02T23:02:06Z"
+        }
+      ],
+      "fix_commit": "8fbdb0f",
+      "fix_commits": [
+        "8fbdb0f"
+      ],
+      "fix_pr": null,
+      "fix_prs": [],
+      "found_at": "2026-12-02T23:02:06Z",
+      "found_at_source": "row",
+      "pinned_at": "2026-12-02T23:02:06Z",
+      "merged_at": null,
+      "released_in": null,
+      "released_at": null,
+      "url": "https://github.com/isokron-ai/mcp-check/blob/main/REGRESSIONS.md"
+    },
+    {
+      "repo": "isokron-ai/mcp-check",
       "id": "R-TX-01",
       "title": "Found by: loop upgrade 18 (taxonomy mapping).",
       "description": "Found by: loop upgrade 18 (taxonomy mapping). No record said which recognised test or risk IDs the checks touch, so a security buyer could not see coverage, and nothing would catch a new check with no mapping, a mapping for a removed check, or a mistyped ID. `docs/taxonomy/owasp-mcp.json` maps all checks to the OWASP MCP Security Testing Guide and MCP Top 10 (pinned by commit); `docs/TAXONOMY.md` is generated from it.",
@@ -38306,7 +38450,7 @@
   ],
   "cycle": {
     "all": {
-      "rows": 1058,
+      "rows": 1062,
       "found_to_merged": {
         "n": 1027,
         "median": 0.7436111111111111,
@@ -38318,7 +38462,7 @@
         "p90": null
       },
       "merged_not_released": 1027,
-      "without_dates": 31,
+      "without_dates": 35,
       "excluded": 0
     },
     "isokron-ai/tool-qa": {
@@ -38338,7 +38482,7 @@
       "excluded": 0
     },
     "isokron-ai/mcp-check": {
-      "rows": 275,
+      "rows": 279,
       "found_to_merged": {
         "n": 268,
         "median": 0.8819444444444444,
@@ -38350,7 +38494,7 @@
         "p90": null
       },
       "merged_not_released": 268,
-      "without_dates": 7,
+      "without_dates": 11,
       "excluded": 0
     },
     "isokron-ai/mcp-surface-corpus": {
